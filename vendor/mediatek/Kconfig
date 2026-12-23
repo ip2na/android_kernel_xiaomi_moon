@@ -1,0 +1,8 @@
+menu "MediaTek vendor modules"
+
+config MTK_VENDOR_UDC
+    tristate "MediaTek UDC library (udc_lib)"
+    help
+      Build the udc_lib module from vendor/mediatek/kernel_modules/udc.
+
+endmenu

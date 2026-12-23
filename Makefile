@@ -679,6 +679,7 @@ core-y		:= init/ usr/
 drivers-y	:= drivers/ sound/
 drivers-$(CONFIG_SAMPLES) += samples/
 drivers-y	+= net/ virt/
+drivers-y   += vendor/
 libs-y		:= lib/
 endif # KBUILD_EXTMOD
 

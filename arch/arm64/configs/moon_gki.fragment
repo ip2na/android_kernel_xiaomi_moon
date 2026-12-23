@@ -414,3 +414,5 @@ CONFIG_RPMB=m
 # N19A code for HQ-380111 by p-yanzelin at 20240423 start
 CONFIG_PR_SWAP_FOR_NU6601=y
 # N19A code for HQ-380111 by p-yanzelin at 20240423 end
+
+CONFIG_MTK_VENDOR_UDC=m
