@@ -11,4 +11,10 @@ config MTK_VENDOR_FPSGO
       Build the fpsgo module from vendor/mediatek/kernel_modules/fpsgo_cus.
       It links the prebuilt xgf_v3_ko objects shipped with the sources.
 
+config MTK_VENDOR_WMT
+    tristate "MediaTek connectivity common driver (wmt_drv)"
+    help
+      Build wmt_drv from vendor/mediatek/kernel_modules/connectivity/common.
+      The wlan, bluetooth, gps and fm modules depend on its symbols.
+
 endmenu
