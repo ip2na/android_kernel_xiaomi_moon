@@ -36,7 +36,7 @@ for d in $mods; do
     extra=
     case $d in
     */adaptor) name=wmt_chrdev_wifi ;;
-    */fmradio) name=fmradio_drv_mt6631 ;;
+    */fmradio) extra="CFG_FM_PLAT=mt6631 CFG_FM_CHIP=mt6631 CFG_BUILD_CONNAC2=false" ;;
     gpu/*) extra="MTK_PLATFORM_VERSION=mt6768 LOCAL_MTK_GPU_VERSION=mali_valhall_r32p1_mt6768 BUILD_RULE=OOT CONFIG_MALI_MEMORY_GROUP_MANAGER=y CONFIG_MALI_PROTECTED_MEMORY_ALLOCATOR=y KERNEL_SRC=$kdir" ;;
     esac
     if make -C "$kdir" O="$out" LLVM=1 LLVM_IAS=1 -j"$(nproc)" M="$src" \
