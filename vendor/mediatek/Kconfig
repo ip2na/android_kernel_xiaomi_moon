@@ -5,4 +5,10 @@ config MTK_VENDOR_UDC
     help
       Build the udc_lib module from vendor/mediatek/kernel_modules/udc.
 
+config MTK_VENDOR_FPSGO
+    tristate "MediaTek FPSGO custom module (fpsgo)"
+    help
+      Build the fpsgo module from vendor/mediatek/kernel_modules/fpsgo_cus.
+      It links the prebuilt xgf_v3_ko objects shipped with the sources.
+
 endmenu

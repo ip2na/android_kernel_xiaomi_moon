@@ -24,7 +24,6 @@ connectivity/fmradio
 $mali/base/arm/memory_group_manager
 $mali/base/arm/protected_memory_allocator
 $mali/gpu/arm/midgard
-fpsgo_cus
 met_drv_v3"
 
 symvers=
