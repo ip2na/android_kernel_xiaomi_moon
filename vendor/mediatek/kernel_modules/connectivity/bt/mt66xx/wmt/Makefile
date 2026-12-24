@@ -64,7 +64,7 @@ ccflags-y += -I$(WMT_SRC_FOLDER)/common_main/linux/include
 ifneq ($(CONFIG_MTK_CONNSYS_DEDICATED_LOG_PATH),)
 ccflags-y += -I$(WMT_SRC_FOLDER)/debug_utility
 endif
-ccflags-y += -I$(src)/../include/btif
+ccflags-y += -I$(if $(filter /%,$(src)),,$(srctree)/)$(src)/../include/btif
 
 ###############################################################################
 
