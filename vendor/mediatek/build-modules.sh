@@ -16,8 +16,7 @@ export MTK_ANDROID_EMI=y MTK_ANDROID_WMT=y WIFI_IP_SET=1 WLAN_CHIP_ID=6768
 export MTK_COMBO_CHIP=CONNAC CONFIG_MTK_COMBO_WIFI_HIF=axi MTK_WLAN_SERVICE=yes
 export BT_PLATFORM=connac1x
 
-mods="$mali/gpu/arm/midgard
-met_drv_v3"
+mods="met_drv_v3"
 
 symvers=
 failed=0

@@ -58,4 +58,11 @@ config MTK_VENDOR_MALI_PMA
       Build the protected memory allocator from the mali-r32p1 sources in
       vendor/mediatek/kernel_modules/gpu/mt6768.
 
+config MTK_VENDOR_MALI_KBASE
+    tristate "MediaTek Mali GPU driver (mali_kbase_mt6768)"
+    help
+      Build the Mali valhall r32p1 kbase driver from
+      vendor/mediatek/kernel_modules/gpu/mt6768. Its options come from the
+      platform block in the driver Makefile, not from the kernel config.
+
 endmenu

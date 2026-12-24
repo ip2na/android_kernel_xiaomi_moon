@@ -17,3 +17,7 @@ export CONFIG_MALI_MEMORY_GROUP_MANAGER := y
 export CONFIG_MALI_PROTECTED_MEMORY_ALLOCATOR := y
 obj-$(CONFIG_MTK_VENDOR_MALI_MGM) += kernel_modules/gpu/mt6768/mali_valhall/mali-r32p1/drivers/base/arm/memory_group_manager/
 obj-$(CONFIG_MTK_VENDOR_MALI_PMA) += kernel_modules/gpu/mt6768/mali_valhall/mali-r32p1/drivers/base/arm/protected_memory_allocator/
+export BUILD_RULE := OOT
+export LOCAL_MTK_GPU_VERSION := mali_valhall_r32p1_mt6768
+export KERNEL_SRC := $(abspath $(srctree))
+obj-$(CONFIG_MTK_VENDOR_MALI_KBASE) += kernel_modules/gpu/mt6768/mali_valhall/mali-r32p1/drivers/gpu/arm/midgard/
