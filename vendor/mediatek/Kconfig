@@ -17,4 +17,11 @@ config MTK_VENDOR_WMT
       Build wmt_drv from vendor/mediatek/kernel_modules/connectivity/common.
       The wlan, bluetooth, gps and fm modules depend on its symbols.
 
+config MTK_VENDOR_FMRADIO
+    tristate "MediaTek FM radio driver (fmradio_drv_mt6631)"
+    depends on MTK_VENDOR_WMT
+    help
+      Build the mt6631 only FM radio driver from
+      vendor/mediatek/kernel_modules/connectivity/fmradio.
+
 endmenu

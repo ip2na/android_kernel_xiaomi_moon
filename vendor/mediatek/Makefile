@@ -1,3 +1,9 @@
+export TOP := $(abspath $(srctree))
+export CFG_FM_PLAT := mt6631
+export CFG_FM_CHIP := mt6631
+export CFG_BUILD_CONNAC2 := false
+
 obj-$(CONFIG_MTK_VENDOR_UDC) += kernel_modules/udc/
 obj-$(CONFIG_MTK_VENDOR_FPSGO) += kernel_modules/fpsgo_cus/
 obj-$(CONFIG_MTK_VENDOR_WMT) += kernel_modules/connectivity/common/
+obj-$(CONFIG_MTK_VENDOR_FMRADIO) += kernel_modules/connectivity/fmradio/

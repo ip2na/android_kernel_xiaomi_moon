@@ -19,7 +19,6 @@ export BT_PLATFORM=connac1x
 mods="connectivity/wlan/adaptor
 connectivity/bt/mt66xx/wmt
 connectivity/gps/gps_stp
-connectivity/fmradio
 $mali/base/arm/memory_group_manager
 $mali/base/arm/protected_memory_allocator
 $mali/gpu/arm/midgard
