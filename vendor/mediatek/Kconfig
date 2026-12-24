@@ -65,4 +65,11 @@ config MTK_VENDOR_MALI_KBASE
       vendor/mediatek/kernel_modules/gpu/mt6768. Its options come from the
       platform block in the driver Makefile, not from the kernel config.
 
+config MTK_VENDOR_MET
+    tristate "MediaTek MET profiling driver (met and met_*_api)"
+    help
+      Build met.ko and the met_*_api helper modules from
+      vendor/mediatek/kernel_modules/met_drv_v3. Needs CONFIG_MTK_MET=m
+      and ftrace.
+
 endmenu
