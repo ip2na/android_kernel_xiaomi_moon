@@ -32,4 +32,18 @@ config MTK_VENDOR_GPS
       vendor/mediatek/kernel_modules/connectivity/gps/gps_stp.
       The driver is only built when CONFIG_MTK_GPS_SUPPORT=y.
 
+config MTK_VENDOR_WIFI_ADAPTOR
+    tristate "MediaTek WMT wifi character device (wmt_chrdev_wifi)"
+    depends on MTK_VENDOR_WMT
+    help
+      Build wmt_chrdev_wifi from
+      vendor/mediatek/kernel_modules/connectivity/wlan/adaptor.
+
+config MTK_VENDOR_BT
+    tristate "MediaTek bluetooth driver (bt_drv_connac1x)"
+    depends on MTK_VENDOR_WMT
+    help
+      Build the connac1x bluetooth driver from
+      vendor/mediatek/kernel_modules/connectivity/bt/mt66xx/wmt.
+
 endmenu

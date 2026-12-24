@@ -11,6 +11,7 @@ endif
 
 # Force build fail on modpost warning
 KBUILD_MODPOST_FAIL_ON_WARNINGS := y
+MODULE_NAME := wmt_chrdev_wifi
 
 ccflags-y += \
     -I$(srctree)/drivers/misc/mediatek/include/mt-plat \
