@@ -24,4 +24,12 @@ config MTK_VENDOR_FMRADIO
       Build the mt6631 only FM radio driver from
       vendor/mediatek/kernel_modules/connectivity/fmradio.
 
+config MTK_VENDOR_GPS
+    tristate "MediaTek GPS STP driver (gps_drv_stp)"
+    depends on MTK_VENDOR_WMT
+    help
+      Build gps_drv_stp from
+      vendor/mediatek/kernel_modules/connectivity/gps/gps_stp.
+      The driver is only built when CONFIG_MTK_GPS_SUPPORT=y.
+
 endmenu
