@@ -46,4 +46,16 @@ config MTK_VENDOR_BT
       Build the connac1x bluetooth driver from
       vendor/mediatek/kernel_modules/connectivity/bt/mt66xx/wmt.
 
+config MTK_VENDOR_MALI_MGM
+    tristate "MediaTek Mali memory group manager (mali_mgm_mt6768)"
+    help
+      Build the memory group manager from the mali-r32p1 sources in
+      vendor/mediatek/kernel_modules/gpu/mt6768.
+
+config MTK_VENDOR_MALI_PMA
+    tristate "MediaTek Mali protected memory allocator (mali_prot_alloc_mt6768)"
+    help
+      Build the protected memory allocator from the mali-r32p1 sources in
+      vendor/mediatek/kernel_modules/gpu/mt6768.
+
 endmenu
