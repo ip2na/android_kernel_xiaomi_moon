@@ -429,3 +429,7 @@ CONFIG_MTK_VENDOR_MET=m
 # LTO thin instead of the GKI default build config (LTO=full)
 # CONFIG_LTO_CLANG_FULL is not set
 CONFIG_LTO_CLANG_THIN=y
+
+# I/O scheduler
+CONFIG_MQ_IOSCHED_SSG=y
+CONFIG_MQ_IOSCHED_ADIOS=y
