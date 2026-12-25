@@ -24,6 +24,34 @@
 #include "blk-mq.h"
 #include "blk-mq-sched.h"
 
+/* guard() compat for kernels without linux/cleanup.h */
+struct adios_guard {
+	spinlock_t *lock;
+	unsigned long flags;
+	bool done;
+};
+
+static inline struct adios_guard adios_lock_spinlock_irqsave(spinlock_t *lock)
+{
+	struct adios_guard g = { .lock = lock };
+
+	spin_lock_irqsave(g.lock, g.flags);
+	return g;
+}
+
+static inline void adios_unlock(struct adios_guard *g)
+{
+	spin_unlock_irqrestore(g->lock, g->flags);
+}
+
+#define guard(name) \
+	struct adios_guard __UNIQUE_ID(guard) __maybe_unused \
+	__attribute__((__cleanup__(adios_unlock))) = adios_lock_##name
+
+#define scoped_guard(name, l) \
+	for (struct adios_guard _g __attribute__((__cleanup__(adios_unlock))) = \
+	     adios_lock_##name(l); !_g.done; _g.done = true)
+
 #define ADIOS_VERSION "3.2.0"
 
 /* Request Types:
