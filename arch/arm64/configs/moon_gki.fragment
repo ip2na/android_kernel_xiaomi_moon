@@ -446,3 +446,7 @@ CONFIG_TCP_CONG_CUBIC=y
 
 # boeffla wakelock blocker (list kept empty until reviewed for HyperOS)
 CONFIG_BOEFFLA_WL_BLOCKER=y
+
+# CPU governor
+CONFIG_CPU_FREQ_GOV_REFLEX=y
+CONFIG_CPU_FREQ_GOV_SCHEDHORIZON=y
