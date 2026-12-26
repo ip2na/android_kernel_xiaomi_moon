@@ -443,3 +443,6 @@ CONFIG_TCP_CONG_BIC=y
 CONFIG_TCP_CONG_HTCP=y
 CONFIG_TCP_CONG_WESTWOOD=y
 CONFIG_TCP_CONG_CUBIC=y
+
+# boeffla wakelock blocker (list kept empty until reviewed for HyperOS)
+CONFIG_BOEFFLA_WL_BLOCKER=y
