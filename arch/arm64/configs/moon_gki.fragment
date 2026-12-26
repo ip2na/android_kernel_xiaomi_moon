@@ -450,3 +450,6 @@ CONFIG_BOEFFLA_WL_BLOCKER=y
 # CPU governor
 CONFIG_CPU_FREQ_GOV_REFLEX=y
 CONFIG_CPU_FREQ_GOV_SCHEDHORIZON=y
+
+# CASS scheduler (capacity aware superset), tested alone
+CONFIG_SCHED_CASS=y
