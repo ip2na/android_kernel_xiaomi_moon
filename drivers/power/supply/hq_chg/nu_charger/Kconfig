@@ -5,3 +5,5 @@ config NU_CHARGER
 	default n
 	help
 		Say Y here to support nuvolta charger policy.
+
+source "drivers/power/supply/hq_chg/nu_charger/chargerpump/Kconfig"
