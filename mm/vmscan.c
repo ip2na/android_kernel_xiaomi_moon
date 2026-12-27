@@ -41,9 +41,6 @@
 #include <linux/rwsem.h>
 #include <linux/delay.h>
 #include <linux/kthread.h>
-#include <linux/kcompress.h>
-
-struct kcompress_t kcompress_data[MAX_NUMNODES];
 #include <linux/freezer.h>
 #include <linux/memcontrol.h>
 #include <linux/delayacct.h>
@@ -4398,25 +4395,6 @@ int kswapd_run(int nid)
 		return kswapd_per_node_run(nid);
 
 	pgdat->kswapd = kthread_run(kswapd, pgdat, "kswapd%d", nid);
-
-	ret = kfifo_alloc(&kcompress_data[nid].kcompress_fifo,
-			KCOMPRESS_FIFO_SIZE * sizeof(struct page *),
-			GFP_KERNEL);
-	if (ret) {
-		pr_err("%s: fail to kfifo_alloc\n", __func__);
-		return ret;
-	}
-
-	kcompress_data[nid].kcompressd = kthread_create_on_node(kcompressd,
-			pgdat, nid, "kcompressd%d", nid);
-	if (IS_ERR(kcompress_data[nid].kcompressd)) {
-		pr_err("Failed to start kcompressd on node %d, ret=%ld\n",
-			nid, PTR_ERR(kcompress_data[nid].kcompressd));
-		kcompress_data[nid].kcompressd = NULL;
-		kfifo_free(&kcompress_data[nid].kcompress_fifo);
-	} else {
-		wake_up_process(kcompress_data[nid].kcompressd);
-	}
 	if (IS_ERR(pgdat->kswapd)) {
 		/* failure at boot is fatal */
 		BUG_ON(system_state < SYSTEM_RUNNING);
