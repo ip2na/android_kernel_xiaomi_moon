@@ -1003,7 +1003,8 @@ static int mt6370_transmit(struct tcpc_device *tcpc, enum tcpm_transmit_type typ
 	u8 temp[MT6370_TRANSMIT_MAX_SIZE];
 	int ret, data_cnt, packet_cnt;
 	long long t1 = 0, t2 = 0;
-        (void)t2;
+	(void)t1;
+	(void)t2;
 
 	MT6370_INFO("%s ++\n", __func__);
 	t1 = local_clock();

@@ -838,14 +838,12 @@ static inline int rt1711_fault_status_vconn_ov(struct tcpc_device *tcpc)
 static int rt1711_set_vconn(struct tcpc_device *tcpc, int enable); //sc6601 patch, unlink vconn-cc after vconn OC trigger
 int rt1711_fault_status_clear(struct tcpc_device *tcpc, uint8_t status)
 {
-	int ret;
-
 	if (status & TCPC_V10_REG_FAULT_STATUS_VCONN_OV)
-		ret = rt1711_fault_status_vconn_ov(tcpc);
+		(void)rt1711_fault_status_vconn_ov(tcpc);
 
 	//sc6601 patch
 	if (status & TCPC_V10_REG_FAULT_STATUS_VCONN_OC)
-		ret = rt1711_set_vconn(tcpc, false);
+		(void)rt1711_set_vconn(tcpc, false);
 
 	rt1711_i2c_write8(tcpc, TCPC_V10_REG_FAULT_STATUS, status);
 	return 0;
