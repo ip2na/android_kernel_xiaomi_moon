@@ -7933,11 +7933,7 @@ static void msync_add_frame_time(struct mtk_drm_crtc *mtk_crtc,
 		time_diff = msync_dy->record[msync_dy->record_index].time -
 			msync_dy->record[last_msync_idx].time;
 		DDPDBG("[Msync] min fps:%d.%d, fps:%d, time_diff:%d\n", MSYNC_MIN_FPS_X10 / 10, MSYNC_MIN_FPS_X10 % 10, fps, time_diff);
-<<<<<<< Updated upstream
 		if (1000 * 1000 * 1000 * 10 / MSYNC_MIN_FPS_X10 < time_diff) {
-=======
-		if (1000ULL * 1000 * 1000 * 10 / MSYNC_MIN_FPS_X10 < time_diff) {
->>>>>>> Stashed changes
 			msync_dy->record[msync_dy->record_index].low_frame = true;
 			DDPDBG("[Msync] low_frame = true\n");
 		} else {
