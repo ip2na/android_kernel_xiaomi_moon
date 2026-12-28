@@ -166,7 +166,7 @@ void get_drop_floatvolatge(struct charger_manager *manager)
 {
         int ret = 0;
         union power_supply_propval pval;
-        static last_fv_againg = 0;
+        static int last_fv_againg = 0;
         struct votable	*fv_votable = NULL;
 
 	if (IS_ERR_OR_NULL(manager->fg_psy)) {
