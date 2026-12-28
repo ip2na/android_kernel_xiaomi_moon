@@ -476,3 +476,23 @@ struct tcp_congestion_ops tcp_reno = {
 	.cong_avoid	= tcp_reno_cong_avoid,
 	.undo_cwnd	= tcp_reno_undo_cwnd,
 };
+
+
+#ifdef CONFIG_TCP_CONG_BBR_OSS_DEFAULT
+static void oss_tcp_default_fn(struct work_struct *work);
+static DECLARE_DELAYED_WORK(oss_tcp_default_work, oss_tcp_default_fn);
+
+static void oss_tcp_default_fn(struct work_struct *work)
+{
+	int ret = tcp_set_default_congestion_control(&init_net, "bbr");
+
+	pr_info("oss: tcp default congestion set to bbr (ret=%d)\n", ret);
+}
+
+static int __init oss_tcp_default_init(void)
+{
+	schedule_delayed_work(&oss_tcp_default_work, 60 * HZ);
+	return 0;
+}
+late_initcall(oss_tcp_default_init);
+#endif /* CONFIG_TCP_CONG_BBR_OSS_DEFAULT */

@@ -664,6 +664,14 @@ config TCP_CONG_CDG
 	    D.A. Hayes and G. Armitage. "Revisiting TCP congestion control using
 	    delay gradients." In Networking 2011. Preprint: http://goo.gl/No3vdg
 
+config TCP_CONG_BBR_OSS_DEFAULT
+	bool "OSS: set bbr as default TCP congestion control after boot"
+	depends on TCP_CONG_BBR
+	default n
+	help
+	  Re-applies bbr as the default after init, because the stock ROM
+	  networksetting.rc writes cubic to tcp_congestion_control at boot.
+
 config TCP_CONG_BBR
 	tristate "BBR TCP"
 	default n
