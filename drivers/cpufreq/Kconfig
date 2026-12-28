@@ -203,6 +203,14 @@ config CPU_FREQ_GOV_CONSERVATIVE
 
 	  If in doubt, say N.
 
+config CPUFREQ_OSS_DELAYED_GOV
+	bool "OSS: set schedutil on policy0 after boot (overrides vendor sugov_ext)"
+	depends on CPU_FREQ_GOV_SCHEDUTIL
+	default n
+	help
+	  Re-applies schedutil to policy0 a few times after boot, because
+	  MediaTek vendor cpufreq_sugov_ext overrides the governor at runtime.
+
 config CPU_FREQ_GOV_SCHEDUTIL
 	bool "'schedutil' cpufreq policy governor"
 	depends on CPU_FREQ && SMP

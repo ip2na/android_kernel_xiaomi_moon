@@ -2886,3 +2886,44 @@ static int __init cpufreq_core_init(void)
 module_param(off, int, 0444);
 module_param_string(default_governor, default_governor, CPUFREQ_NAME_LEN, 0444);
 core_initcall(cpufreq_core_init);
+
+
+#ifdef CONFIG_CPUFREQ_OSS_DELAYED_GOV
+static int oss_gov_tries;
+static void oss_gov_fix_fn(struct work_struct *work);
+static DECLARE_DELAYED_WORK(oss_gov_fix_work, oss_gov_fix_fn);
+
+static void oss_gov_fix_fn(struct work_struct *work)
+{
+	struct cpufreq_policy *policy;
+	struct cpufreq_governor *gov;
+	int ret;
+
+	policy = cpufreq_cpu_get(0);
+	if (policy) {
+		if (policy->governor && strcmp(policy->governor->name, "schedutil")) {
+			cpus_read_lock();
+			down_write(&policy->rwsem);
+			gov = cpufreq_parse_governor("schedutil");
+			if (gov) {
+				ret = cpufreq_set_policy(policy, gov, CPUFREQ_POLICY_UNKNOWN);
+				module_put(gov->owner);
+				pr_info("oss: policy0 governor set to schedutil (ret=%d)\n", ret);
+			}
+			up_write(&policy->rwsem);
+			cpus_read_unlock();
+		}
+		cpufreq_cpu_put(policy);
+	}
+
+	if (++oss_gov_tries < 3)
+		schedule_delayed_work(&oss_gov_fix_work, 60 * HZ);
+}
+
+static int __init oss_gov_fix_init(void)
+{
+	schedule_delayed_work(&oss_gov_fix_work, 60 * HZ);
+	return 0;
+}
+late_initcall(oss_gov_fix_init);
+#endif /* CONFIG_CPUFREQ_OSS_DELAYED_GOV */
