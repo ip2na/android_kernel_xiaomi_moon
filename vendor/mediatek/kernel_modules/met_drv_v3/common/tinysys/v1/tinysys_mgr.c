@@ -323,19 +323,19 @@ int ondiemet_log_manager_uninit(struct device *dev)
 }
 
 
-void ondiemet_log_manager_start()
+void ondiemet_log_manager_start(void)
 {
 	tinysys_log_manager_start();
 }
 
 
-void ondiemet_log_manager_stop()
+void ondiemet_log_manager_stop(void)
 {
 	tinysys_log_manager_stop();
 }
 
 
-void ondiemet_start()
+void ondiemet_start(void)
 {
 #ifdef MET_SSPM
 	if (met_sspm_api_ready && met_scmi_api_ready) {
@@ -364,7 +364,7 @@ void ondiemet_start()
 #endif
 }
 
-void ondiemet_stop()
+void ondiemet_stop(void)
 {
 #ifdef MET_SSPM
 	if (met_sspm_api_ready && met_scmi_api_ready) {
@@ -387,7 +387,7 @@ void ondiemet_stop()
 #endif
 }
 
-void ondiemet_extract()
+void ondiemet_extract(void)
 {
 #ifdef MET_SSPM
 	if (met_sspm_api_ready && met_scmi_api_ready) {
