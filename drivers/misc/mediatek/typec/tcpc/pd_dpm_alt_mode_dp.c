@@ -339,9 +339,9 @@ static inline uint8_t dp_dfp_u_select_mode(struct pd_port *pd_port,
 	int i, j;
 	int match_score, best_match_score = 0;
 	int local_index = -1, remote_index = -1;
-	(void)local_index;
 	struct tcpc_device __maybe_unused *tcpc = pd_port->tcpc;
 
+	(void)local_index;
 	local = &svid_data->local_mode;
 	remote = &svid_data->remote_mode;
 
