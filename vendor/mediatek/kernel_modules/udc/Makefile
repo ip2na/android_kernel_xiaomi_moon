@@ -28,3 +28,4 @@ ccflags-y += \
 	-I$(srctree)/drivers/misc/mediatek/eccci/udc \
 	-I$(srctree)/drivers/misc/mediatek/eccci/udc/udc_lib_inc
 
+ccflags-y += -Wno-error=deprecated-non-prototype -Wno-error=strict-prototypes

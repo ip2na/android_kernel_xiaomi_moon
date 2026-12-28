@@ -581,6 +581,7 @@ static void nu6601_irq_work_handler(struct kthread_work *work)
 					cnt -= 3; /* MSG_HDR */
 					rv = nu6601_block_read(chip->client, TCPC_V10_REG_RX_DATA, cnt,
 							(uint8_t *) int_msg_data);
+					(void)rv;
 				}
 				if ((int_alert & 0x01) == 0x01) {
 					nu6601_alert_status_clear(chip->tcpc, TCPC_REG_ALERT_RX_MASK | 0x01);
@@ -785,10 +786,9 @@ static inline int nu6601_fault_status_vconn_ov(struct tcpc_device *tcpc)
 
 int nu6601_fault_status_clear(struct tcpc_device *tcpc, uint8_t status)
 {
-	int ret;
 
 	if (status & TCPC_V10_REG_FAULT_STATUS_VCONN_OV)
-		ret = nu6601_fault_status_vconn_ov(tcpc);
+		(void)nu6601_fault_status_vconn_ov(tcpc);
 
 	nu6601_i2c_write8(tcpc, TCPC_V10_REG_FAULT_STATUS, status);
 	return 0;
