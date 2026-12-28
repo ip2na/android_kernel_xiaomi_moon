@@ -60,14 +60,14 @@ int mt6358_set_codec_ops(struct snd_soc_component *cmpnt,
 EXPORT_SYMBOL_GPL(mt6358_set_codec_ops);
 
 // N19A code for HQ-367036 by liutongren at 2024/01/16 start
-void report_analog_usb_plug_in() {
+void report_analog_usb_plug_in(void) {
 	snd_soc_jack_report(&g_usb_3_5_jack, (SND_JACK_HEADSET | SND_JACK_VIDEOOUT),
 			(SND_JACK_HEADSET | SND_JACK_VIDEOOUT));
 	pr_info("%s: report analog usb plug in successful \n", __func__);
 }
 EXPORT_SYMBOL_GPL(report_analog_usb_plug_in);
 
-void report_analog_usb_plug_out(){
+void report_analog_usb_plug_out(void) {
 	snd_soc_jack_report(&g_usb_3_5_jack, 0, (SND_JACK_HEADSET | SND_JACK_VIDEOOUT));
 	pr_info("%s: report analog usb plug out successful \n", __func__);
 }
