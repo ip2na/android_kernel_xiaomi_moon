@@ -17,7 +17,7 @@ struct task_struct *pKswapd = NULL;
 struct proc_dir_entry *kswapd_affinity_entry = NULL;
 static DEFINE_MUTEX(kswapd_lock);
 
-static void kswapd_task_show()
+static void kswapd_task_show(void)
 {
 	struct task_struct *p = NULL;
 	read_lock(&tasklist_lock);
