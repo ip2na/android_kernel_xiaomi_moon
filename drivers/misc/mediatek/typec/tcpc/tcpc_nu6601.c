@@ -146,6 +146,8 @@ static int nu6601_read_device(void *client, u32 reg, int len, void *dst)
 	struct i2c_client *i2c = client;
 	int ret = 0, count = 5;
 	u64 t1 = 0, t2 = 0;
+	(void)t1;
+	(void)t2;
 
 	while (1) {
 		t1 = local_clock();
@@ -167,6 +169,8 @@ static int nu6601_write_device(void *client, u32 reg, int len, const void *src)
 	struct i2c_client *i2c = client;
 	int ret = 0, count = 5;
 	u64 t1 = 0, t2 = 0;
+	(void)t1;
+	(void)t2;
 
 	while (1) {
 		t1 = local_clock();
@@ -745,6 +749,7 @@ static int nu6601_tcpc_init(struct tcpc_device *tcpc, bool sw_reset)
 {
 	int ret;
 	bool retry_discard_old = false;
+	(void)retry_discard_old;
 
 	NU6601_INFO("\n");
 
