@@ -2779,6 +2779,7 @@ int tcpc_typec_swap_role(struct tcpc_device *tcpc)
 /* N19A code for HQ-380111 by p-yanzelin at 20240423 start */
 #if defined(CONFIG_PR_SWAP_FOR_NU6601)
 		rv = tcpci_get_chip_id(tcpc, &chip_id);
+		(void)rv;
 		if (chip_id == NU6601_DID) {
 			tcpc->g_flag_role_swap = true;
 			tcpc_typec_change_role(tcpc, TYPEC_ROLE_SRC, false);
@@ -3069,6 +3070,7 @@ int tcpc_typec_handle_fod(struct tcpc_device *tcpc,
 	tcpc->typec_attach_new = TYPEC_UNATTACHED;
 	ret = tcpci_set_cc(tcpc, TYPEC_CC_OPEN);
 	ret = tcpci_set_cc_hidet(tcpc, true);
+	(void)ret;
 out:
 	tcpci_notify_fod_status(tcpc);
 	if (tcpc->typec_state == typec_foreign_object_protection) {
