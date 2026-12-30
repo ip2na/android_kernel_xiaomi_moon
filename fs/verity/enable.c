@@ -340,7 +340,7 @@ rollback:
 int fsverity_ioctl_enable(struct file *filp, const void __user *uarg)
 {
 	struct inode *inode = file_inode(filp);
-	struct fsverity_enable_arg arg;
+	struct fsverity_enable_arg arg = {};
 	int err;
 
 	if (copy_from_user(&arg, uarg, sizeof(arg)))
