@@ -11,3 +11,4 @@ incrementalfs-y := \
 	vfs.o
 
 incrementalfs-$(CONFIG_FS_VERITY) += verity.o
+ccflags-y += -Wno-error=default-const-init-var-unsafe -Wno-error=default-const-init-unsafe -Wno-error=default-const-init-field-unsafe -Wno-error=default-const-init-var
