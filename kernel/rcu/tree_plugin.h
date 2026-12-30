@@ -1367,7 +1367,7 @@ int rcu_needs_cpu(u64 basemono, u64 *nextevt)
 	rdp->last_accelerate = jiffies;
 
 	/* Request timer and round. */
-	dj = round_up(rcu_idle_gp_delay + READ_ONCE(jiffies), rcu_idle_gp_delay) - READ_ONCE(jiffies);
+	dj = round_up(rcu_idle_gp_delay + jiffies, rcu_idle_gp_delay) - jiffies;
 
 	*nextevt = basemono + dj * TICK_NSEC;
 	return 0;
@@ -2436,7 +2436,7 @@ static void show_rcu_nocb_state(struct rcu_data *rdp)
 		"sS"[!!rdp->nocb_cb_sleep],
 		".W"[swait_active(&rdp->nocb_cb_wq)],
 		jiffies - rdp->nocb_bypass_first,
-		READ_ONCE(jiffies) - rdp->nocb_nobypass_last,
+		jiffies - rdp->nocb_nobypass_last,
 		rdp->nocb_nobypass_count,
 		".D"[rcu_segcblist_ready_cbs(rsclp)],
 		".W"[!rcu_segcblist_restempty(rsclp, RCU_DONE_TAIL)],
