@@ -538,15 +538,18 @@ export KGZIP KBZIP2 KLZOP LZMA LZ4 XZ ZSTD
 export KBUILD_HOSTCXXFLAGS KBUILD_HOSTLDFLAGS KBUILD_HOSTLDLIBS LDFLAGS_MODULE
 export KBUILD_USERCFLAGS KBUILD_USERLDFLAGS
 
-# MLGO: enable only if the toolchain can actually build the advisor
-MLGO_CC := $(if $(CLANG_PATH),$(CLANG_PATH)/clang,clang)
-MLGO_OK := $(shell printf 'int f(int x){return x*2;}\n' > $(or $(TMPDIR),/tmp)/.mlgo.c 2>/dev/null; $(MLGO_CC) -c -O2 -mllvm -regalloc-enable-advisor=release -mllvm -enable-ml-inliner=release $(or $(TMPDIR),/tmp)/.mlgo.c -o $(or $(TMPDIR),/tmp)/.mlgo.o >/dev/null 2>&1 && echo 1 || echo 0)
-ifeq ($(MLGO_OK),1)
-KBUILD_CFLAGS += -mllvm -regalloc-enable-advisor=release -mllvm -enable-ml-inliner=release
-KBUILD_LDFLAGS += -mllvm -regalloc-enable-advisor=release -mllvm -enable-ml-inliner=release
-$(info MLGO: advisor enabled)
-else
-$(info MLGO: advisor not available, skipped)
+# MLGO optimization for register allocation advisor
+ifeq ($(call cc-option-yn, -mllvm -regalloc-enable-advisor=release),y)
+KBUILD_CFLAGS += -mllvm -regalloc-enable-advisor=release
+KBUILD_LDFLAGS += -mllvm -regalloc-enable-advisor=release
+$(info MLGO: regalloc advisor enabled)
+endif
+
+# MLGO optimization for inliner
+ifeq ($(call cc-option-yn, -mllvm -enable-ml-inliner=release),y)
+KBUILD_CFLAGS += -mllvm -enable-ml-inliner=release
+KBUILD_LDFLAGS += -mllvm -enable-ml-inliner=release
+$(info MLGO: ML inliner enabled)
 endif
 
 export KBUILD_CPPFLAGS NOSTDINC_FLAGS LINUXINCLUDE OBJCOPYFLAGS KBUILD_LDFLAGS
