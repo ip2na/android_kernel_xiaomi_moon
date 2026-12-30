@@ -549,6 +549,8 @@ else
 $(info MLGO: advisor not available, skipped)
 endif
 
+KBUILD_CFLAGS += -Wno-error=default-const-init-var-unsafe -Wno-error=default-const-init-unsafe -Wno-error=default-const-init-field-unsafe -Wno-error=default-const-init-var
+
 export KBUILD_CPPFLAGS NOSTDINC_FLAGS LINUXINCLUDE OBJCOPYFLAGS KBUILD_LDFLAGS
 export KBUILD_CFLAGS CFLAGS_KERNEL CFLAGS_MODULE
 export KBUILD_AFLAGS AFLAGS_KERNEL AFLAGS_MODULE
