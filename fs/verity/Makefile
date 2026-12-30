@@ -11,4 +11,3 @@ obj-$(CONFIG_FS_VERITY) += enable.o \
 			   verify.o
 
 obj-$(CONFIG_FS_VERITY_BUILTIN_SIGNATURES) += signature.o
-ccflags-y += -Wno-error=default-const-init-var-unsafe -Wno-error=default-const-init-unsafe -Wno-error=default-const-init-field-unsafe -Wno-error=default-const-init-var
